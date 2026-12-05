@@ -4,7 +4,10 @@ import java.util.*;
 
 public final class Connector {
 
-    private final static Map<Class<? extends Event>, List<Consumer<EventPayload>>> listeners =
+    public static final String ON_HIT = "ON_HIT";
+    public static final String START_ROUND = "START_ROUND";
+
+    private final static Map<String, List<Consumer<EventPayload>>> listeners =
             new HashMap<>();
 
     @FunctionalInterface
@@ -12,35 +15,35 @@ public final class Connector {
         void accept(EventPayload payload);
     }
 
-    public static <E extends Event> void subscribe(
-            Class<E> eventType,
+    public static void subscribe(
+            String event,
             Consumer<EventPayload> listener
     ) {
         listeners.computeIfAbsent(
-                eventType, key -> new ArrayList<>()
+                event, key -> new ArrayList<>()
         ).add(listener);
     }
 
-    public static <E extends Event> void unsubscribe(
-            Class<E> eventType,
+    public static void unsubscribe(
+            String event,
             Consumer<EventPayload> listener
     ) {
-        List<Consumer<EventPayload>> registered = listeners.get(eventType);
+        List<Consumer<EventPayload>> registered = listeners.get(event);
 
         if (registered != null) {
             registered.remove(listener);
 
             if (registered.isEmpty()) {
-                listeners.remove(eventType);
+                listeners.remove(event);
             }
         }
     }
 
-    public static <E extends Event> void publish(E event, EventPayload payload) {
+    public static void publish(String event, EventPayload payload) {
         Objects.requireNonNull(event, "event");
 
         List<Consumer<EventPayload>> registered =
-                listeners.get(event.getClass());
+                listeners.get(event);
 
         if (registered == null) {
             return;
@@ -52,8 +55,7 @@ public final class Connector {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    private static <E extends Event> void dispatch(
+    private static void dispatch(
             Consumer<EventPayload> listener,
             EventPayload payload
     ) {

@@ -1,7 +1,9 @@
 package de.unv.framework;
 
-import de.unv.connector.EventPayload;
-import de.unv.game.states.StateManager;
+import de.unv.game.entity.HeroLibrary;
+import de.unv.game.skill.SkillLibrary;
+import de.unv.game.state.StateManager;
+import de.unv.game.status.StatusLibrary;
 import de.unv.ui.animation.SpriteLibrary;
 
 import javax.swing.*;
@@ -40,6 +42,9 @@ public class Game extends JPanel implements Runnable {
 
     public void start() {
         SpriteLibrary.init();
+        SkillLibrary.init();
+        HeroLibrary.init();
+        StatusLibrary.init();
         stateManager = new StateManager();
         gameThread = new Thread(this);
         gameThread.start();

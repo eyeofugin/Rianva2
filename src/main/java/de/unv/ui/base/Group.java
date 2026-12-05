@@ -3,12 +3,12 @@ package de.unv.ui.base;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import de.unv.connector.Subscriber;
+import de.unv.game.entity.Hero;
+import de.unv.game.skill.Skill;
 import de.unv.game.status.Status;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Objects;
+import javax.swing.text.html.Option;
+import java.util.*;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -23,7 +23,15 @@ import java.util.Objects;
         @JsonSubTypes.Type(
             value = Status.class,
             name = "STATUS"
-)
+        ),
+        @JsonSubTypes.Type(
+                value = Skill.class,
+                name = "SKILL"
+        ),
+        @JsonSubTypes.Type(
+                value = Hero.class,
+                name = "HERO"
+        )
 })
 public class Group {
     public String id;
@@ -126,5 +134,23 @@ public class Group {
     }
     public void activate() {
         this.active = true;
+    }
+    public <G extends Group> List<G> getChildrenOf(Class<G> clazz) {
+        if (children == null) {
+            return null;
+        }
+        return children.stream()
+                .filter(clazz::isInstance)
+                .map(clazz::cast)
+                .toList();
+    }
+    public <G extends Group> G getParentOf(Class<G> clazz) {
+        if (parent == null) {
+            return null;
+        }
+        if (clazz.isInstance(parent)) {
+            return clazz.cast(parent);
+        }
+        return parent.getParentOf(clazz);
     }
 }

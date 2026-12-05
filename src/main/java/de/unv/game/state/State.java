@@ -1,4 +1,4 @@
-package de.unv.game.states;
+package de.unv.game.state;
 
 import de.unv.framework.Game;
 import de.unv.ui.base.Group;

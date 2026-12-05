@@ -5,8 +5,8 @@
     },
     "conditionList": [
       {
-        "type": "TARGET_HAS_EFFECT",
-        "effectName" : "Burning"
+        "type": "TARGET_HAS_STATUS",
+        "statusList" : ["Burning"]
       }
     ],
     "command": {
@@ -31,8 +31,8 @@
             },
             "conditionList": [
               {
-                "type": "TARGET_HAS_EFFECT",
-                "effectName" : "Burning"
+                "type": "TARGET_HAS_STATUS",
+                "statusList" : ["Burning"]
               }
             ],
             "command": {
@@ -54,8 +54,8 @@
         },
         "conditionList": [
           {
-            "type": "TARGET_HAS_EFFECT",
-            "effectName" : "Burning"
+            "type": "TARGET_HAS_STATUS",
+            "statusList" : ["Burning"]
           }
         ],
         "command": {

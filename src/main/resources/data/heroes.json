@@ -1,0 +1,14 @@
+{
+  "Hero1": {
+    "type": "HERO",
+    "name": "CinderSprite",
+    "logic": {
+      "stats": {
+        "LIFE": 10
+      }
+    },
+    "learnedSkills": [
+      "Punch"
+    ]
+  }
+}

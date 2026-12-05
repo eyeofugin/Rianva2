@@ -1,38 +1,50 @@
 package de.unv.connector;
 
+import de.unv.game.skill.Skill;
+import de.unv.game.status.Status;
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.Setter;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+@NoArgsConstructor
+@AllArgsConstructor
 @Data
 public class Subscription<
-        E extends Event,
         C extends Condition,
         M extends Command> {
 
-    protected E event;
+    protected String event;
     protected List<C> conditionList;
     protected M command;
-//    protected Subscriber subscriber;
-//    protected boolean fulfilled = false;
 
-    public Subscription() {
+    Subscriber subscriber;
 
+    public void connect(Subscriber subscriber) {
+        this.subscriber = subscriber;
+        if (command != null) {
+            command.connect(this);
+        }
+        if (conditionList != null) {
+            conditionList.forEach(c -> c.connect(this));
+        }
     }
-    public Subscription(E event, List<C> conditionList, M command) {
-        this.event = event;
-        this.conditionList = conditionList;
-        this.command = command;
-        this.command.setSubscription(this);
+
+    public Skill skill() {
+        return subscriber.getParentOf(Skill.class);
+    }
+
+    public Status status() {
+        return subscriber.getParentOf(Status.class);
     }
 
     public void subscribe() {
-        Connector.subscribe(event.getClass(),this::perform );
+        Connector.subscribe( event, this::perform );
     }
 
     public void unsubscribe() {
-        Connector.unsubscribe(event.getClass(), this::perform);
+        Connector.unsubscribe( event, this::perform );
     }
 
     public void perform(EventPayload payload) {

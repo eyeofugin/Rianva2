@@ -1,4 +1,4 @@
-package de.unv.game.states;
+package de.unv.game.state;
 
 //import game.entities.Hero;
 //import game.entities.HeroTeam;

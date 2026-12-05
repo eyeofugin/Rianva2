@@ -1,13 +1,10 @@
 package de.unv.game.status;
 
 import de.unv.connector.Subscriber;
-import de.unv.connector.Subscription;
+import de.unv.game.entity.Hero;
 import de.unv.ui.base.Group;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Setter
 @Getter
@@ -19,7 +16,6 @@ public class Status extends Group {
     protected int turns;
 
     public Status() {
-
     }
     public Status(Group parent) {
         super(parent);
@@ -47,5 +43,9 @@ public class Status extends Group {
 
     public boolean isMaxStack() {
         return this.stack == this.maxStack;
+    }
+
+    public Hero hero() {
+        return getParentOf(Hero.class);
     }
 }

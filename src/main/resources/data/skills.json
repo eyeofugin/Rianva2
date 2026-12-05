@@ -1,0 +1,65 @@
+{
+  "Punch": {
+    "type": "SKILL",
+    "name": "Punch",
+    "description": "Punch",
+    "iconPath": "",
+    "animation": "",
+    "targetType": "SINGLE",
+    "accuracy": "95",
+    "castPositions": [2,3],
+    "targetPositions": [4],
+    "energyCost": 10,
+    "maxCooldown": 2,
+    "children": [
+      {
+        "type": "SUBSCRIBER",
+        "subscriptions": [
+          {
+            "event": "ON_HIT",
+            "conditionList": [
+              {
+                "type": "SKILL_REFERENCE"
+              },
+              {
+                "type": "TARGET_HAS_STATUS",
+                "statusList": ["Burning"],
+                "mod": "NONE"
+              }
+            ],
+            "command": {
+              "type": "DAMAGE",
+              "damageType": "PHYSICAL",
+              "multiplier": {
+                "stat": "BODY",
+                "percentage": 0.20
+              }
+            }
+          },
+          {
+            "event": "ON_HIT",
+            "conditionList": [
+              {
+                "type": "SKILL_REFERENCE"
+              },
+              {
+                "type": "TARGET_HAS_STATUS",
+                "statusList": ["Burning"],
+                "mod": "ANY"
+              }
+            ],
+            "command": {
+              "type": "DAMAGE",
+              "damageType": "PHYSICAL",
+              "multiplier": {
+                "stat": "BODY",
+                "percentage": 0.3
+              }
+            }
+          }
+        ]
+      }
+    ]
+
+  }
+}

@@ -1,4 +1,4 @@
-package de.unv.game.states;
+package de.unv.game.state;
 
 
 public class StateManager {
@@ -6,7 +6,7 @@ public class StateManager {
     public State currentState;
 
     public StateManager() {
-        currentState = new DevState();
+        currentState = new Arena();
         currentState.start();
     }
 
